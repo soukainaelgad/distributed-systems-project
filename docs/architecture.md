@@ -92,16 +92,16 @@ The general communication flow is:
 
  4. Technologies Used
 
-| Technology     | Role                            |
-___________________________________________________
-| Python         | Data simulation and processing  |
-| MQTT           | Message communication protocol  |      
-| Mosquitto      | MQTT broker                     |
-| PostgreSQL     | Data storage                    |
-| Streamlit      | Web dashboard                   |
-| Docker         | Containerization                |
-| Docker Compose | Multi-service orchestration     |
-___________________________________________________
+ Technology       Role                            
+
+  Python         : Data simulation and processing   
+  MQTT           : Message communication protocol    
+  Mosquitto      : MQTT broker                     
+  PostgreSQL     : Data storage                    
+  Streamlit      : Web dashboard                   
+  Docker         : Containerization                
+  Docker Compose : Multi-service orchestration      
+ 
 
  5. Distributed System Characteristics
 
