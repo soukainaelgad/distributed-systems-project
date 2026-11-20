@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package parcelles;
+
+service ParcelleService {
+  rpc GetSeuils (SeuilsRequest) returns (SeuilsResponse);
+}
+
+message SeuilsRequest {
+  string parcelle_id = 1;
+}
+
+message SeuilsResponse {
+  string parcelle_id = 1;
+  double humidite_sol_min = 2;
+  double humidite_sol_max = 3;
+  double temperature_min = 4;
+  double temperature_max = 5;
+  double humidite_air_min = 6;
+  double humidite_air_max = 7;
+}
