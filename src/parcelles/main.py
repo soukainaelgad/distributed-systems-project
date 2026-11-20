@@ -1,6 +1,8 @@
+from typing import Literal
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import create_engine, Column, String, Float
+from sqlalchemy import create_engine, Column, String, Float, ForeignKey
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 DATABASE_URL = "postgresql+psycopg://postgres:motdepasse123@localhost:5432/parcelles"
@@ -22,6 +24,13 @@ class ParcelleDB(Base):
     humidite_air_max = Column(Float, nullable=False)
 
 
+class CapteurDB(Base):
+    __tablename__ = "capteurs"
+    id = Column(String, primary_key=True)
+    type = Column(String, nullable=False)
+    parcelle_id = Column(String, ForeignKey("parcelles.id"), nullable=False)
+
+
 Base.metadata.create_all(engine)
 
 app = FastAPI()
@@ -40,6 +49,15 @@ class Parcelle(BaseModel):
     id: str
     nom: str
     seuils: Seuils
+
+
+class Capteur(BaseModel):
+    id: str
+    type: Literal["humidite_sol", "temperature", "humidite_air"]
+
+
+class CapteurOut(Capteur):
+    parcelle_id: str
 
 
 def vers_parcelle(row: ParcelleDB) -> Parcelle:
@@ -81,3 +99,24 @@ def lire(parcelle_id: str):
         if not row:
             raise HTTPException(status_code=404, detail="Parcelle introuvable")
         return vers_parcelle(row)
+
+
+@app.post("/parcelles/{parcelle_id}/capteurs")
+def creer_capteur(parcelle_id: str, c: Capteur):
+    with SessionLocal() as db:
+        if not db.get(ParcelleDB, parcelle_id):
+            raise HTTPException(status_code=404, detail="Parcelle introuvable")
+        if db.get(CapteurDB, c.id):
+            raise HTTPException(status_code=400, detail="Ce capteur existe déjà")
+        db.add(CapteurDB(id=c.id, type=c.type, parcelle_id=parcelle_id))
+        db.commit()
+        return CapteurOut(id=c.id, type=c.type, parcelle_id=parcelle_id)
+
+
+@app.get("/parcelles/{parcelle_id}/capteurs")
+def lister_capteurs(parcelle_id: str):
+    with SessionLocal() as db:
+        if not db.get(ParcelleDB, parcelle_id):
+            raise HTTPException(status_code=404, detail="Parcelle introuvable")
+        rows = db.query(CapteurDB).filter(CapteurDB.parcelle_id == parcelle_id).all()
+        return [CapteurOut(id=r.id, type=r.type, parcelle_id=r.parcelle_id) for r in rows]
