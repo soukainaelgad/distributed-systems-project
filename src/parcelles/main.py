@@ -1,8 +1,31 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from sqlalchemy import create_engine, Column, String, Float
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+DATABASE_URL = "postgresql+psycopg://postgres:motdepasse123@localhost:5432/parcelles"
+
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(bind=engine)
+Base = declarative_base()
+
+
+class ParcelleDB(Base):
+    __tablename__ = "parcelles"
+    id = Column(String, primary_key=True)
+    nom = Column(String, nullable=False)
+    humidite_sol_min = Column(Float, nullable=False)
+    humidite_sol_max = Column(Float, nullable=False)
+    temperature_min = Column(Float, nullable=False)
+    temperature_max = Column(Float, nullable=False)
+    humidite_air_min = Column(Float, nullable=False)
+    humidite_air_max = Column(Float, nullable=False)
+
+
+Base.metadata.create_all(engine)
 
 app = FastAPI()
-parcelles = []
+
 
 class Seuils(BaseModel):
     humidite_sol_min: float
@@ -12,26 +35,49 @@ class Seuils(BaseModel):
     humidite_air_min: float
     humidite_air_max: float
 
+
 class Parcelle(BaseModel):
     id: str
     nom: str
     seuils: Seuils
 
+
+def vers_parcelle(row: ParcelleDB) -> Parcelle:
+    return Parcelle(
+        id=row.id,
+        nom=row.nom,
+        seuils=Seuils(
+            humidite_sol_min=row.humidite_sol_min,
+            humidite_sol_max=row.humidite_sol_max,
+            temperature_min=row.temperature_min,
+            temperature_max=row.temperature_max,
+            humidite_air_min=row.humidite_air_min,
+            humidite_air_max=row.humidite_air_max,
+        ),
+    )
+
+
 @app.post("/parcelles")
 def creer(p: Parcelle):
-    for existante in parcelles:
-        if existante.id == p.id:
+    with SessionLocal() as db:
+        if db.get(ParcelleDB, p.id):
             raise HTTPException(status_code=400, detail="Cette parcelle existe déjà")
-    parcelles.append(p)
-    return p
+        row = ParcelleDB(id=p.id, nom=p.nom, **p.seuils.model_dump())
+        db.add(row)
+        db.commit()
+        return p
+
 
 @app.get("/parcelles")
 def lister():
-    return parcelles
+    with SessionLocal() as db:
+        return [vers_parcelle(r) for r in db.query(ParcelleDB).all()]
+
 
 @app.get("/parcelles/{parcelle_id}")
 def lire(parcelle_id: str):
-    for p in parcelles:
-        if p.id == parcelle_id:
-            return p
-    raise HTTPException(status_code=404, detail="Parcelle introuvable")
+    with SessionLocal() as db:
+        row = db.get(ParcelleDB, parcelle_id)
+        if not row:
+            raise HTTPException(status_code=404, detail="Parcelle introuvable")
+        return vers_parcelle(row)
