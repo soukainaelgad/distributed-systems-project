@@ -95,3 +95,23 @@ Implementation and integration of the different services will be carried out pro
   9. Contributors
 
 Developed as part of a Distributed Systems academic project.
+
+## Lancement du système
+
+Prérequis : Docker Desktop et Git.
+
+    git clone https://github.com/soukainaelgad/distributed-systems-project.git
+    cd distributed-systems-project/deployment
+    docker compose up --build
+
+| Service | URL |
+|---|---|
+| Dashboard React | http://localhost:3000 |
+| Grafana (admin/admin) | http://localhost:3001 |
+| Prometheus | http://localhost:9090 |
+| RabbitMQ (guest/guest) | http://localhost:15672 |
+
+## Captures d'écran
+
+- Dashboard React : `results/dashboard-react.png`
+- Supervision Grafana : `results/grafana-supervision.png`
