@@ -11,18 +11,31 @@ async function get(path, fallback) {
   } catch { return fallback(); }
 }
 
-const rnd = (a, b) => +(a + Math.random() * (b - a)).toFixed(1);
-const mockParcelles = () => [1, 2, 3].map(i => ({ id: i, nom: `Parcelle ${i}`, culture: ["Blé", "Tomate", "Maïs"][i - 1] }));
-const mockLatest = id => ({ parcelle_id: id, sol: rnd(20, 60), temperature: rnd(15, 38), air: rnd(30, 80), ts: new Date().toISOString() });
-const mockHistory = () => Array.from({ length: 20 }, (_, i) => ({ t: `${i}`, sol: rnd(20, 60), temperature: rnd(15, 38), air: rnd(30, 80) }));
-const mockAlertes = () => [{ id: 1, parcelle_id: 2, type: "temperature", valeur: 41.2, seuil: 38, ts: new Date().toISOString() }];
+const rnd = (a, b) => +(a + Math.random() * (b - a)).toFixed(2);
+
+// Format identique au simulateur : gateway_id, timestamp, sensors{...}
+const mockParcelles = () => ["A", "B", "C"].map((id, i) => ({ id, nom: `Parcelle ${id}`, culture: ["Blé", "Tomate", "Maïs"][i] }));
+const mockLatest = id => ({
+  gateway_id: id,
+  timestamp: new Date().toISOString(),
+  sensors: { soil_humidity: rnd(20, 70), temperature: rnd(15, 38), air_humidity: rnd(30, 80) },
+});
+const mockHistory = id => Array.from({ length: 20 }, () => mockLatest(id));
+const mockAlertes = () => [{ id: 1, gateway_id: "B", type: "temperature", valeur: 41.2, seuil: 38, timestamp: new Date().toISOString() }];
+
+const toPoint = m => ({
+  t: m.timestamp ? new Date(m.timestamp).toLocaleTimeString() : "",
+  sol: m.sensors?.soil_humidity,
+  temperature: m.sensors?.temperature,
+  air: m.sensors?.air_humidity,
+});
 
 export default function App() {
   const [parcelles, setParcelles] = useState([]);
   const [latest, setLatest] = useState({});
   const [history, setHistory] = useState([]);
   const [alertes, setAlertes] = useState([]);
-  const [sel, setSel] = useState(1);
+  const [sel, setSel] = useState("A");
 
   useEffect(() => { get("/parcelles", mockParcelles).then(setParcelles); }, []);
 
@@ -32,7 +45,8 @@ export default function App() {
       for (const p of parcelles) l[p.id] = await get(`/parcelles/${p.id}/latest`, () => mockLatest(p.id));
       setLatest(l);
       setAlertes(await get("/alertes", mockAlertes));
-      setHistory(await get(`/parcelles/${sel}/mesures`, mockHistory));
+      const h = await get(`/parcelles/${sel}/mesures`, () => mockHistory(sel));
+      setHistory(h.map(toPoint));
     };
     load();
     const t = setInterval(load, 3000);
@@ -50,7 +64,9 @@ export default function App() {
           {parcelles.map(p => (
             <tr key={p.id} style={{ background: sel === p.id ? "#e8f5e9" : "" }}>
               <td>{p.nom}</td><td>{p.culture}</td>
-              <td>{latest[p.id]?.sol}</td><td>{latest[p.id]?.temperature}</td><td>{latest[p.id]?.air}</td>
+              <td>{latest[p.id]?.sensors?.soil_humidity}</td>
+              <td>{latest[p.id]?.sensors?.temperature}</td>
+              <td>{latest[p.id]?.sensors?.air_humidity}</td>
               <td><button onClick={() => setSel(p.id)}>Historique</button></td>
             </tr>
           ))}
@@ -69,7 +85,7 @@ export default function App() {
       <ul>
         {alertes.map(a => (
           <li key={a.id} style={{ color: "#c62828" }}>
-            Parcelle {a.parcelle_id} – {a.type} = {a.valeur} (seuil {a.seuil}) – {new Date(a.ts).toLocaleTimeString()}
+            Parcelle {a.gateway_id} – {a.type} = {a.valeur} (seuil {a.seuil}) – {new Date(a.timestamp).toLocaleTimeString()}
           </li>
         ))}
       </ul>
