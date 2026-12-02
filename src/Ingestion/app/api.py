@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import redis
 import json
 import psycopg2
+import os
 
 app = FastAPI(title="IoT Monitoring API")
 
@@ -17,7 +18,7 @@ app.add_middleware(
 
 # Connexion Redis
 redis_client = redis.Redis(
-    host="localhost",
+    host=os.getenv("REDIS_HOST", "localhost"),
     port=6379,
     decode_responses=True
 )
@@ -25,7 +26,7 @@ redis_client = redis.Redis(
 # Connexion PostgreSQL
 def get_postgres_connection():
     return psycopg2.connect(
-        host="localhost",
+        host=os.getenv("POSTGRES_HOST", "localhost"),
         port=5432,
         database="iot_db",
         user="iot_user",

@@ -1,4 +1,4 @@
-
+import os
 import psycopg2
 
 
@@ -6,7 +6,7 @@ import psycopg2
 def get_postgres_connection():
 
     connection = psycopg2.connect(
-        host="localhost",
+       host=os.getenv("POSTGRES_HOST", "localhost"),
         port=5432,
         database="iot_db",
         user="iot_user",

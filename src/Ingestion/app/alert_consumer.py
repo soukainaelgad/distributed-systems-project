@@ -2,6 +2,7 @@
 import pika
 import json
 import logging
+import os
 from datetime import datetime
 
 from alert_storage import save_alert
@@ -15,7 +16,7 @@ logging.basicConfig(
 
 
 # RabbitMQ configuration
-RABBITMQ_HOST = "100.114.67.33"
+RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "localhost")
 RABBITMQ_PORT = 5672
 
 ALERT_QUEUE = "Alert_queue"

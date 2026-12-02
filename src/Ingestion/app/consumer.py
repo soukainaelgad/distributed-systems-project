@@ -1,6 +1,7 @@
 
 import pika
 import json
+import os
 
 from validator import validate_message
 from database import save_measurement
@@ -8,7 +9,7 @@ from redis_client import redis_client
 from postgresql import save_measurement_postgres
 
 # RabbitMQ configuration
-RABBITMQ_HOST = "localhost"
+RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "localhost")
 RABBITMQ_PORT = 5672
 RABBITMQ_USER = "guest"
 RABBITMQ_PASSWORD = "guest"
