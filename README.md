@@ -1,6 +1,6 @@
-# Distributed IoT Agricultural Monitoring Platform
-
-## 1. Project Overview
+ Distributed IoT Agricultural Monitoring Platform
+ 
+  1. Project Overview
 
 This project aims to develop a distributed IoT platform for monitoring three agricultural plots (Plot A, Plot B, and Plot C).
 
@@ -12,7 +12,7 @@ PostgreSQL is used as the centralized relational database to store agricultural 
 
 A React-based dashboard provides an interactive interface for monitoring real-time environmental conditions, visualizing historical measurements, and displaying detected alerts.
 
-## 2. Main Objectives
+ 2. Main Objectives
 
 - Simulate IoT sensors using Python.
 - Monitor environmental conditions across three agricultural plots.
@@ -23,7 +23,7 @@ A React-based dashboard provides an interactive interface for monitoring real-ti
 - Provide a React-based monitoring dashboard.
 - Apply distributed systems concepts such as modularity, decoupling, scalability, and fault tolerance.
 
-## 3. System Architecture
+  3. System Architecture
 
 The platform is composed of several independent components that communicate through messaging and remote procedure calls.
 
@@ -40,62 +40,36 @@ The platform is composed of several independent components that communicate thro
 
 For more details, see [System Architecture](docs/architecture.md).
 
-## 4. Technologies Used
+  4. Technologies Used
 
-### Programming Languages
+Programming Languages
 - Python
 - JavaScript
 
-### Communication and Messaging
+   Communication and Messaging
 - RabbitMQ
 - gRPC
 - Protocol Buffers
 
-### Database
+  Database
 - PostgreSQL
 
-### Backend
+  Backend
 - Python
 - FastAPI (for REST API endpoints, where applicable)
 
-### Frontend
+  Frontend
 - React
 
-### Development and Deployment
+ Development and Deployment
 - Git and GitHub
 - Docker and Docker Compose (where applicable)
 
-## 5. Project Structure
-
-```text
-distributed-systems-project/
-│
-├── docs/
-│   ├── README.md
-│   └── architecture.md
-│
-├── src/
-│   ├── generators/
-│   ├── processing/
-│   ├── alert_service/
-│   ├── parcelles/
-│   ├── passerelle/
-│   └── ...
-│
-├── tests/
-│
-├── deployment/
-│
-├── results/
-│
-├── .gitignore
-│
-└── README.md
-```
+ 
 
 *Note: The directory names above illustrate the main logical components. They should be adjusted to match the actual repository structure.*
-
-## 6. Data Monitoring
+ 
+  6. Data Monitoring
 
 The platform monitors three agricultural plots (Plot A, Plot B, and Plot C) using simulated environmental measurements:
 
@@ -109,7 +83,7 @@ The processing service handles incoming data, while the alert service detects ab
 
 The measurements and alerts are stored in PostgreSQL and made available to the dashboard.
 
-## 7. Distributed Systems Concepts
+ 7. Distributed Systems Concepts
 
 This project demonstrates several distributed systems principles:
 
@@ -122,7 +96,7 @@ This project demonstrates several distributed systems principles:
 - Real-time data processing and alert detection.
 - Scalability through independent services.
 
-## 8. Project Status
+  8. Project Status
 
 Current phase: Development and integration of distributed services.
 
@@ -136,7 +110,7 @@ The project involves the progressive implementation and integration of the follo
 - Backend API integration.
 - React dashboard development.
 
-## 9. Contributors
+  9. Contributors
 
 Developed as part of an academic Distributed Systems project.
 
