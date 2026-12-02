@@ -25,11 +25,11 @@ The platform is composed of the following components:
 | Component | Description |
 |---|---|
 | Python Data Generators | Simulate environmental sensors and generate measurements. |
-| MQTT Broker (Mosquitto) | Handles message exchange between components. |
+| Rabbit MQ | Handles message exchange between components. |
 | Processing Service | Receives, validates, and processes incoming data. |
 | Alert Service | Detects abnormal environmental conditions. |
 | PostgreSQL | Stores measurements and generated alerts. |
-| Streamlit Dashboard | Displays measurements, historical data, and alerts. |
+| React Dashboard | Displays measurements, historical data, and alerts. |
 | Docker Compose | Manages the deployment of services. |
 
 For more details, see [System Architecture](docs/architecture.md).
