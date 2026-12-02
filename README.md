@@ -115,9 +115,9 @@ The project involves the progressive implementation and integration of the follo
 Developed as part of an academic Distributed Systems project.
 
 The project is collaboratively developed by a team of students, with responsibilities distributed across the different system components.
-## 10. Installation and Execution Guide
+  10. Installation and Execution Guide
 
-### 10.1 Prerequisites
+  10.1 Prerequisites
 
 Before running the project, make sure the following tools are installed:
 
@@ -129,7 +129,7 @@ Before running the project, make sure the following tools are installed:
 
 Additional dependencies may be required depending on the services being executed.
 
-### 10.2 Clone the Repository
+  10.2 Clone the Repository
 
 Clone the project repository from GitHub:
 
@@ -143,7 +143,7 @@ Navigate to the project directory:
 cd distributed-systems-project
 ```
 
-### 10.3 Configure the Environment
+ 10.3 Configure the Environment
 
 Configure the environment variables required by the different services.
 
@@ -158,7 +158,7 @@ Each service must be configured with the appropriate network addresses and conne
 
 A `.env.example` file can be provided to illustrate the required configuration without exposing sensitive credentials.
 
-### 10.4 Install Dependencies
+  10.4 Install Dependencies
 
 Install the Python dependencies required by the backend and distributed services.
 
@@ -174,7 +174,7 @@ npm install
 
 If individual services have separate dependency files, install their dependencies separately.
 
-### 10.5 Database Configuration
+  10.5 Database Configuration
 
 Make sure PostgreSQL is running and accessible.
 
@@ -182,7 +182,7 @@ Create the required project database and configure the database connection param
 
 Initialize the database schema and tables before starting the services.
 
-### 10.6 Launch the Application
+  10.6 Launch the Application
 
 Start the infrastructure and services in the following logical order:
 
@@ -197,7 +197,7 @@ Start the infrastructure and services in the following logical order:
 
 The services must be configured to communicate using the appropriate network addresses.
 
-### 10.7 Access the Dashboard
+  10.7 Access the Dashboard
 
 Once the backend and frontend are running, open the React dashboard in a web browser using the configured local address.
 
