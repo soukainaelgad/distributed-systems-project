@@ -115,3 +115,17 @@ Prérequis : Docker Desktop et Git.
 
 - Dashboard React : `results/dashboard-react.png`
 - Supervision Grafana : `results/grafana-supervision.png`
+
+## Connexion à l'API et supervision (réseau Tailscale)
+
+Le dashboard lit l'API de la gateway via Tailscale (adresse configurée dans `src/dashboard/.env`, variable `VITE_API_URL`) :
+
+| Fonction | Endpoint |
+|---|---|
+| Dernière mesure d'une parcelle | `GET /api/gateways/{A,B,C}/latest` |
+| Historique d'une parcelle | `GET /api/gateways/{A,B,C}/history` |
+| Alertes | `GET /api/alerts` |
+
+Prérequis : être connecté à Tailscale et que l'API tourne sur le PC de Nawal.
+
+Prometheus (`deployment/monitoring/prometheus.yml`) lit les métriques de deux RabbitMQ : celui du docker-compose et celui partagé sur le réseau Tailscale (port 15692).
