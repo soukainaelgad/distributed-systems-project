@@ -115,3 +115,115 @@ The project involves the progressive implementation and integration of the follo
 Developed as part of an academic Distributed Systems project.
 
 The project is collaboratively developed by a team of students, with responsibilities distributed across the different system components.
+## 10. Installation and Execution Guide
+
+### 10.1 Prerequisites
+
+Before running the project, make sure the following tools are installed:
+
+- Python 3.x
+- Node.js and npm (for the React dashboard)
+- PostgreSQL
+- RabbitMQ
+- Git
+
+Additional dependencies may be required depending on the services being executed.
+
+### 10.2 Clone the Repository
+
+Clone the project repository from GitHub:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd distributed-systems-project
+```
+
+### 10.3 Configure the Environment
+
+Configure the environment variables required by the different services.
+
+These may include:
+
+- RabbitMQ connection settings.
+- PostgreSQL database connection settings.
+- gRPC server addresses.
+- Backend API configuration.
+
+Each service must be configured with the appropriate network addresses and connection parameters.
+
+A `.env.example` file can be provided to illustrate the required configuration without exposing sensitive credentials.
+
+### 10.4 Install Dependencies
+
+Install the Python dependencies required by the backend and distributed services.
+
+```bash
+pip install -r requirements.txt
+```
+
+For the React dashboard, navigate to its directory and install the dependencies:
+
+```bash
+npm install
+```
+
+If individual services have separate dependency files, install their dependencies separately.
+
+### 10.5 Database Configuration
+
+Make sure PostgreSQL is running and accessible.
+
+Create the required project database and configure the database connection parameters.
+
+Initialize the database schema and tables before starting the services.
+
+### 10.6 Launch the Application
+
+Start the infrastructure and services in the following logical order:
+
+1. Start PostgreSQL.
+2. Start RabbitMQ.
+3. Start the gRPC services.
+4. Start the Processing Service.
+5. Start the Alert Service.
+6. Start the Backend / API Gateway.
+7. Start the React Dashboard.
+8. Start the Python sensor generators.
+
+The services must be configured to communicate using the appropriate network addresses.
+
+### 10.7 Access the Dashboard
+
+Once the backend and frontend are running, open the React dashboard in a web browser using the configured local address.
+
+The dashboard provides access to:
+
+- Real-time agricultural measurements.
+- Historical sensor data.
+- Monitoring information for the three agricultural plots.
+- Detected environmental alerts.
+
+  10.8 Network Configuration
+
+For distributed deployment across multiple computers, ensure that all participating machines can communicate over the network.
+
+Configure the appropriate IP addresses, service ports, firewall rules, and connection parameters.
+
+Services must use the actual network address of remote machines rather than `localhost` when communicating across different computers.
+
+10.9 Testing and Verification
+
+Before running the complete application, verify:
+
+- RabbitMQ connectivity.
+- PostgreSQL connectivity.
+- gRPC service availability.
+- Communication between distributed services.
+- Successful reception and processing of sensor measurements.
+- Alert detection and persistence.
+- Successful communication between the backend and React dashboard.
