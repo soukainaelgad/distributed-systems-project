@@ -27,3 +27,16 @@ services:
     volumes: ["./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources"]
     ports: ["3001:3000"]
     depends_on: [prometheus]
+
+      # ingestion:   # À activer quand src/Ingestion sera sur main
+  #   build: ../src/Ingestion
+  #   depends_on: [rabbitmq, postgres, redis, mongodb]
+  #   environment:
+  #     POSTGRES_HOST: postgres
+  #     POSTGRES_USER: iot_user
+  #     POSTGRES_PASSWORD: iot_password
+  #     POSTGRES_DB: iot_db
+  #     MONGO_URL: mongodb://mongodb:27017/
+  #     REDIS_HOST: redis
+  #     RABBITMQ_HOST: rabbitmq
+  #   ports: ["8000:8000"]
