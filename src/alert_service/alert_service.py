@@ -1,3 +1,4 @@
+import os
 
 import pika
 import json
@@ -20,7 +21,7 @@ GATEWAY_PARCEL_MAPPING = {
 }
 
 # RabbitMQ configuration
-RABBITMQ_HOST = "100.114.67.33"
+RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "100.114.67.33")
 RABBITMQ_PORT = 5672
 
 INPUT_QUEUE = "sensor_data"
@@ -232,3 +233,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

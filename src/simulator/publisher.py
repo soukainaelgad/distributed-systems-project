@@ -1,9 +1,10 @@
+import os
 
 import pika
 import json
 
 # RabbitMQ configuration
-RABBITMQ_HOST = "100.114.67.33"
+RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "100.114.67.33")
 RABBITMQ_PORT = 5672
 
 QUEUE_NAME = "sensor_data"
@@ -70,3 +71,4 @@ def close_connection(connection):
     if connection and connection.is_open:
         connection.close()
         print("RabbitMQ connection closed.")
+
