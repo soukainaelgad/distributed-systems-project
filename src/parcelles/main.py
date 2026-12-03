@@ -1,11 +1,14 @@
 from typing import Literal
-
+import os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, String, Float, ForeignKey
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = "postgresql+pg8000://postgres:motdepasse123@localhost:5432/parcelles"
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql+pg8000://postgres:motdepasse123@localhost:5432/parcelles",
+)
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine)
