@@ -152,7 +152,7 @@ Developed as part of an academic Distributed Systems project.
 The project is collaboratively developed by a team of students, with responsibilities distributed across the different system components.
   ## 9\. Installation and Execution Guide
 
-  # 9.1 Prerequisites
+  ### 9.1 Prerequisites
 
 Before running the project, make sure the following tools are installed:
 
@@ -164,7 +164,7 @@ Before running the project, make sure the following tools are installed:
 
 Additional dependencies may be required depending on the services being executed.
 
- # 9.2 Clone the Repository
+ ### 9.2 Clone the Repository
 
 Clone the project repository from GitHub:
 
@@ -178,7 +178,7 @@ Navigate to the project directory:
 cd distributed-systems-project
 \`\`\`
 
- #  9.3 Configure the Environment
+ ###  9.3 Configure the Environment
 
 Configure the environment variables required by the different services.
 
@@ -193,7 +193,7 @@ Each service must be configured with the appropriate network addresses and conne
 
 A \`.env.example\` file can be provided to illustrate the required configuration without exposing sensitive credentials.
 
- #  9.4 Install Dependencies
+ ###  9.4 Install Dependencies
 
 Install the Python dependencies required by the backend and distributed services.
 
@@ -217,7 +217,7 @@ Create the required project database and configure the database connection param
 
 Initialize the database schema and tables before starting the services.
 
- # 9.6 Launch the Application
+ ### 9.6 Launch the Application
 
 Start the infrastructure and services in the following logical order:
 
@@ -232,7 +232,7 @@ Start the infrastructure and services in the following logical order:
 
 The services must be configured to communicate using the appropriate network addresses.
 
-# 9.7 Access the Dashboard
+### 9.7 Access the Dashboard
 
 Once the backend and frontend are running, open the React dashboard in a web browser using the configured local address.
 
@@ -243,7 +243,7 @@ The dashboard provides access to:
 \- Monitoring information for the three agricultural plots.
 \- Detected environmental alerts.
 
- # 9.8 Network Configuration
+ ### 9.8 Network Configuration
 
 For distributed deployment across multiple computers, ensure that all participating machines can communicate over the network.
 
@@ -251,7 +251,7 @@ Configure the appropriate IP addresses, service ports, firewall rules, and conne
 
 Services must use the actual network address of remote machines rather than \`localhost\` when communicating across different computers.
 
-# 9.9 Testing and Verification
+### 9.9 Testing and Verification
 
 Before running the complete application, verify:
 
