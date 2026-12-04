@@ -1,0 +1,8 @@
+
+
+fastapi
+uvicorn[standard]
+redis
+pika
+psycopg2-binary
+pymongo
