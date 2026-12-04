@@ -1,0 +1,42 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672", "15672:15672", "15692:15692"]
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: iot_user
+      POSTGRES_PASSWORD: iot_password
+      POSTGRES_DB: iot_db
+    ports: ["5432:5432"]
+  redis:
+    image: redis:7.4
+    ports: ["6379:6379"]
+  mongodb:
+    image: mongo:7
+    ports: ["27017:27017"]
+  dashboard:
+    build: ../src/dashboard
+    ports: ["3000:80"]
+  prometheus:
+    image: prom/prometheus
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml"]
+    ports: ["9090:9090"]
+  grafana:
+    image: grafana/grafana
+    volumes: ["./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources"]
+    ports: ["3001:3000"]
+    depends_on: [prometheus]
+
+        # ingestion-consumer:   # À activer avec ingestion, quand src/Ingestion sera sur main
+  #   build: ../src/Ingestion
+  #   command: python consumer.py
+  #   depends_on: [rabbitmq, postgres, redis, mongodb]
+  #   environment:
+  #     POSTGRES_HOST: postgres
+  #     POSTGRES_USER: iot_user
+  #     POSTGRES_PASSWORD: iot_password
+  #     POSTGRES_DB: iot_db
+  #     MONGO_URL: mongodb://mongodb:27017/
+  #     REDIS_HOST: redis
+  #     RABBITMQ_HOST: rabbitmq

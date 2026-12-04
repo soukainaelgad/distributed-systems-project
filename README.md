@@ -110,7 +110,6 @@ The project involves the progressive implementation and integration of the follo
 
  ## 8\. Contributors
 
-<<<<<<< jmiaa-saidi-dev
 Developed as part of a Distributed Systems academic project.
 
 \## Lancement du système
@@ -145,6 +144,41 @@ Le dashboard lit l'API de la gateway via Tailscale (adresse configurée dans \`s
 
 Prérequis : être connecté à Tailscale et que l'API tourne sur le PC de Nawal.
 
+Developed as part of a Distributed Systems academic project.
+
+## Lancement du système
+
+Prérequis : Docker Desktop et Git.
+
+    git clone https://github.com/soukainaelgad/distributed-systems-project.git
+    cd distributed-systems-project/deployment
+    docker compose up --build
+
+| Service | URL |
+|---|---|
+| Dashboard React | http://localhost:3000 |
+| Grafana (admin/admin) | http://localhost:3001 |
+| Prometheus | http://localhost:9090 |
+| RabbitMQ (guest/guest) | http://localhost:15672 |
+
+## Captures d'écran
+
+- Dashboard React : `results/dashboard-react.png`
+- Supervision Grafana : `results/grafana-supervision.png`
+
+## Connexion à l'API et supervision (réseau Tailscale)
+
+Le dashboard lit l'API de la gateway via Tailscale (adresse configurée dans `src/dashboard/.env`, variable `VITE_API_URL`) :
+
+| Fonction | Endpoint |
+|---|---|
+| Dernière mesure d'une parcelle | `GET /api/gateways/{A,B,C}/latest` |
+| Historique d'une parcelle | `GET /api/gateways/{A,B,C}/history` |
+| Alertes | `GET /api/alerts` |
+
+Prérequis : être connecté à Tailscale et que l'API tourne sur le PC de Nawal.
+
+Prometheus (`deployment/monitoring/prometheus.yml`) lit les métriques de deux RabbitMQ : celui du docker-compose et celui partagé sur le réseau Tailscale (port 15692).
 Prometheus (\`deployment/monitoring/prometheus.yml\`) lit les métriques de deux RabbitMQ : celui du docker-compose et celui partagé sur le réseau Tailscale (port 15692).
 \=======
 Developed as part of an academic Distributed Systems project.
