@@ -1,0 +1,5 @@
+
+pika
+pika
+grpcio>=1.85.3
+protobuf>=7.35.1

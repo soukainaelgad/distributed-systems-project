@@ -1,0 +1,19 @@
+services:
+  simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.simulator
+    container_name: iot_simulator
+    environment:
+      RABBITMQ_HOST: "100.114.67.33"
+    restart: unless-stopped
+
+  alert_service:
+    build:
+      context: .
+      dockerfile: Dockerfile.alert
+    container_name: iot_alert_service
+    environment:
+      RABBITMQ_HOST: "100.114.67.33"
+      PARCELLES_GRPC_ADDRESS: "100.88.166.0:50051"
+    restart: unless-stopped
