@@ -1,6 +1,5 @@
-&#x20;Distributed IoT Agricultural Monitoring Platform
-&#x20;
-&#x20; 1\. Project Overview
+ Distributed IoT Agricultural Monitoring Platform
+## 1\. Project Overview
 
 This project aims to develop a distributed IoT platform for monitoring three agricultural plots (Plot A, Plot B, and Plot C).
 
@@ -12,7 +11,7 @@ PostgreSQL is used as the centralized relational database to store agricultural 
 
 A React-based dashboard provides an interactive interface for monitoring real-time environmental conditions, visualizing historical measurements, and displaying detected alerts.
 
-&#x20;2\. Main Objectives
+ ## 2\. Main Objectives
 
 \- Simulate IoT sensors using Python.
 \- Monitor environmental conditions across three agricultural plots.
@@ -22,8 +21,8 @@ A React-based dashboard provides an interactive interface for monitoring real-ti
 \- Store and manage historical measurements using PostgreSQL.
 \- Provide a React-based monitoring dashboard.
 \- Apply distributed systems concepts such as modularity, decoupling, scalability, and fault tolerance.
-
-&#x20; 3\. System Architecture
+ 
+## 3\. System Architecture
 
 The platform is composed of several independent components that communicate through messaging and remote procedure calls.
 
@@ -40,36 +39,35 @@ The platform is composed of several independent components that communicate thro
 
 For more details, see [System Architecture]\(docs/architecture.md).
 
-&#x20; 4\. Technologies Used
+## 4\. Technologies Used
 
 Programming Languages
 \- Python
 \- JavaScript
 
-&#x20;  Communication and Messaging
+   Communication and Messaging
 \- RabbitMQ
 \- gRPC
 \- Protocol Buffers
 
-&#x20; Database
+  Database
 \- PostgreSQL
-
-&#x20; Backend
+ 
+  Backend
 \- Python
 \- FastAPI (for REST API endpoints, where applicable)
 
-&#x20; Frontend
+  Frontend
 \- React
 
-&#x20;Development and Deployment
+ Development and Deployment
 \- Git and GitHub
 \- Docker and Docker Compose (where applicable)
-
-&#x20;
+ 
 
 \*Note: The directory names above illustrate the main logical components. They should be adjusted to match the actual repository structure.\*
-&#x20;
-&#x20; 6\. Data Monitoring
+
+## 5\. Data Monitoring
 
 The platform monitors three agricultural plots (Plot A, Plot B, and Plot C) using simulated environmental measurements:
 
@@ -83,7 +81,7 @@ The processing service handles incoming data, while the alert service detects ab
 
 The measurements and alerts are stored in PostgreSQL and made available to the dashboard.
 
-&#x20;7\. Distributed Systems Concepts
+ ## 6\. Distributed Systems Concepts
 
 This project demonstrates several distributed systems principles:
 
@@ -96,7 +94,7 @@ This project demonstrates several distributed systems principles:
 \- Real-time data processing and alert detection.
 \- Scalability through independent services.
 
-&#x20; 8\. Project Status
+## 7\. Project Status
 
 Current phase: Development and integration of distributed services.
 
@@ -110,7 +108,7 @@ The project involves the progressive implementation and integration of the follo
 \- Backend API integration.
 \- React dashboard development.
 
-&#x20; 9\. Contributors
+ ## 8\. Contributors
 
 <<<<<<< jmiaa-saidi-dev
 Developed as part of a Distributed Systems academic project.
@@ -119,9 +117,9 @@ Developed as part of a Distributed Systems academic project.
 
 Prérequis : Docker Desktop et Git.
 
-&#x20;   git clone https\://github.com/soukainaelgad/distributed-systems-project.git
-&#x20;   cd distributed-systems-project/deployment
-&#x20;   docker compose up --build
+   git clone https\://github.com/soukainaelgad/distributed-systems-project.git
+    cd distributed-systems-project/deployment
+    docker compose up --build
 
 \| Service | URL |
 \|---|---|
@@ -152,9 +150,9 @@ Prometheus (\`deployment/monitoring/prometheus.yml\`) lit les métriques de deux
 Developed as part of an academic Distributed Systems project.
 
 The project is collaboratively developed by a team of students, with responsibilities distributed across the different system components.
-&#x20; 10\. Installation and Execution Guide
+  ## 9\. Installation and Execution Guide
 
-&#x20; 10.1 Prerequisites
+  # 9.1 Prerequisites
 
 Before running the project, make sure the following tools are installed:
 
@@ -166,7 +164,7 @@ Before running the project, make sure the following tools are installed:
 
 Additional dependencies may be required depending on the services being executed.
 
-&#x20; 10.2 Clone the Repository
+ # 9.2 Clone the Repository
 
 Clone the project repository from GitHub:
 
@@ -180,7 +178,7 @@ Navigate to the project directory:
 cd distributed-systems-project
 \`\`\`
 
-&#x20;10.3 Configure the Environment
+ #  9.3 Configure the Environment
 
 Configure the environment variables required by the different services.
 
@@ -195,7 +193,7 @@ Each service must be configured with the appropriate network addresses and conne
 
 A \`.env.example\` file can be provided to illustrate the required configuration without exposing sensitive credentials.
 
-&#x20; 10.4 Install Dependencies
+ #  9.4 Install Dependencies
 
 Install the Python dependencies required by the backend and distributed services.
 
@@ -211,7 +209,7 @@ npm install
 
 If individual services have separate dependency files, install their dependencies separately.
 
-&#x20; 10.5 Database Configuration
+# 9.5 Database Configuration
 
 Make sure PostgreSQL is running and accessible.
 
@@ -219,7 +217,7 @@ Create the required project database and configure the database connection param
 
 Initialize the database schema and tables before starting the services.
 
-&#x20; 10.6 Launch the Application
+ # 9.6 Launch the Application
 
 Start the infrastructure and services in the following logical order:
 
@@ -234,7 +232,7 @@ Start the infrastructure and services in the following logical order:
 
 The services must be configured to communicate using the appropriate network addresses.
 
-&#x20; 10.7 Access the Dashboard
+# 9.7 Access the Dashboard
 
 Once the backend and frontend are running, open the React dashboard in a web browser using the configured local address.
 
@@ -245,7 +243,7 @@ The dashboard provides access to:
 \- Monitoring information for the three agricultural plots.
 \- Detected environmental alerts.
 
-&#x20; 10.8 Network Configuration
+ # 9.8 Network Configuration
 
 For distributed deployment across multiple computers, ensure that all participating machines can communicate over the network.
 
@@ -253,7 +251,7 @@ Configure the appropriate IP addresses, service ports, firewall rules, and conne
 
 Services must use the actual network address of remote machines rather than \`localhost\` when communicating across different computers.
 
-10.9 Testing and Verification
+# 9.9 Testing and Verification
 
 Before running the complete application, verify:
 
