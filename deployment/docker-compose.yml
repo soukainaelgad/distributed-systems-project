@@ -1,7 +1,10 @@
 services:
+  # ---------- Messagerie ----------
   rabbitmq:
     image: rabbitmq:3-management
     ports: ["5672:5672", "15672:15672", "15692:15692"]
+
+  # ---------- Bases de données ----------
   postgres:
     image: postgres:16
     environment:
@@ -9,15 +12,104 @@ services:
       POSTGRES_PASSWORD: iot_password
       POSTGRES_DB: iot_db
     ports: ["5432:5432"]
+    volumes: ["./init-iot.sql:/docker-entrypoint-initdb.d/init-iot.sql"]
   redis:
     image: redis:7.4
     ports: ["6379:6379"]
   mongodb:
     image: mongo:7
     ports: ["27017:27017"]
+
+  # ---------- Ingestion (Nawal) ----------
+  ingestion:
+    build: ../src/Ingestion
+    depends_on: [rabbitmq, postgres, redis, mongodb]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: iot_user
+      POSTGRES_PASSWORD: iot_password
+      POSTGRES_DB: iot_db
+      MONGO_URL: mongodb://mongodb:27017/
+      REDIS_HOST: redis
+      RABBITMQ_HOST: rabbitmq
+    ports: ["8000:8000"]
+  ingestion-consumer:
+    build: ../src/Ingestion
+    command: python consumer.py
+    depends_on: [rabbitmq, postgres, redis, mongodb]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: iot_user
+      POSTGRES_PASSWORD: iot_password
+      POSTGRES_DB: iot_db
+      MONGO_URL: mongodb://mongodb:27017/
+      REDIS_HOST: redis
+      RABBITMQ_HOST: rabbitmq
+
+  # ---------- Simulateur et alertes (Soukaina) ----------
+  simulator:
+    build:
+      context: ..
+      dockerfile: Dockerfile.simulator
+    depends_on: [rabbitmq]
+    environment:
+      RABBITMQ_HOST: rabbitmq
+    restart: unless-stopped
+  # alert_service : à activer quand les services de Khadija (parcelles-grpc) seront sur main
+  # alert_service:
+  #   build:
+  #     context: ..
+  #     dockerfile: Dockerfile.alert
+  #   depends_on: [rabbitmq, parcelles-grpc]
+  #   environment:
+  #     RABBITMQ_HOST: rabbitmq
+  #     PARCELLES_GRPC_ADDRESS: parcelles-grpc:50051
+  #   restart: unless-stopped
+
+  # ---------- Parcelles et gateway (Khadija) : à activer quand sa PR sera fusionnée ----------
+  # postgres-parcelles:
+  #   image: postgres:16
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: motdepasse123
+  #     POSTGRES_DB: parcelles
+  #   ports: ["5433:5432"]
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U postgres -d parcelles"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 10
+  # parcelles:
+  #   build: ../src/parcelles
+  #   depends_on:
+  #     postgres-parcelles:
+  #       condition: service_healthy
+  #   environment:
+  #     DATABASE_URL: postgresql+pg8000://postgres:motdepasse123@postgres-parcelles:5432/parcelles
+  #   ports: ["8002:8000"]
+  # parcelles-grpc:
+  #   build: ../src/parcelles
+  #   command: python grpc_server.py
+  #   depends_on:
+  #     postgres-parcelles:
+  #       condition: service_healthy
+  #   environment:
+  #     DATABASE_URL: postgresql+pg8000://postgres:motdepasse123@postgres-parcelles:5432/parcelles
+  #   ports: ["50051:50051"]
+  # gateway:
+  #   build: ../src/gateway
+  #   depends_on: [parcelles, ingestion]
+  #   environment:
+  #     PARCELLES_URL: http://parcelles:8000
+  #     INGESTION_URL: http://ingestion:8000
+  #   ports: ["8001:8001"]
+
+  # ---------- Dashboard ----------
   dashboard:
     build: ../src/dashboard
     ports: ["3000:80"]
+
+  # ---------- Supervision ----------
   prometheus:
     image: prom/prometheus
     volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml"]
@@ -27,16 +119,3 @@ services:
     volumes: ["./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources"]
     ports: ["3001:3000"]
     depends_on: [prometheus]
-
-        # ingestion-consumer:   # À activer avec ingestion, quand src/Ingestion sera sur main
-  #   build: ../src/Ingestion
-  #   command: python consumer.py
-  #   depends_on: [rabbitmq, postgres, redis, mongodb]
-  #   environment:
-  #     POSTGRES_HOST: postgres
-  #     POSTGRES_USER: iot_user
-  #     POSTGRES_PASSWORD: iot_password
-  #     POSTGRES_DB: iot_db
-  #     MONGO_URL: mongodb://mongodb:27017/
-  #     REDIS_HOST: redis
-  #     RABBITMQ_HOST: rabbitmq
