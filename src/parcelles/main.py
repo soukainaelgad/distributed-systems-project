@@ -5,11 +5,11 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, String, Float, ForeignKey
 from sqlalchemy.orm import declarative_base, sessionmaker
 
+DB_PASSWORD = os.getenv("PARCELLES_DB_PASSWORD", "motdepasse123")
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql+pg8000://postgres:motdepasse123@localhost:5432/parcelles",
+    f"postgresql+pg8000://postgres:{DB_PASSWORD}@localhost:5432/parcelles",
 )
-
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
