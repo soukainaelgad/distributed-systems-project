@@ -23,7 +23,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: motdepasse123
+      POSTGRES_PASSWORD: ${PARCELLES_DB_PASSWORD:-motdepasse123}
       POSTGRES_DB: parcelles
     ports: ["5433:5432"]
     healthcheck:
@@ -78,7 +78,7 @@ services:
       postgres-parcelles:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+pg8000://postgres:motdepasse123@postgres-parcelles:5432/parcelles
+      DATABASE_URL: postgresql+pg8000://postgres:${PARCELLES_DB_PASSWORD:-motdepasse123}@postgres-parcelles:5432/parcelles
     ports: ["8002:8000"]
   parcelles-grpc:
     build: ../src/parcelles
@@ -87,7 +87,7 @@ services:
       postgres-parcelles:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+pg8000://postgres:motdepasse123@postgres-parcelles:5432/parcelles
+      DATABASE_URL: postgresql+pg8000://postgres:${PARCELLES_DB_PASSWORD:-motdepasse123}@postgres-parcelles:5432/parcelles
     ports: ["50051:50051"]
   gateway:
     build: ../src/gateway
