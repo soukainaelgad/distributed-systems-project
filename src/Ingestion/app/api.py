@@ -18,19 +18,19 @@ app.add_middleware(
 
 # Connexion Redis
 redis_client = redis.Redis(
-    host=os.getenv("REDIS_HOST", "localhost"),
-    port=6379,
+    host=os.getenv("REDIS_HOST", "redis-iot"),
+    port=int(os.getenv("REDIS_PORT", 6379)),
     decode_responses=True
 )
 
 # Connexion PostgreSQL
 def get_postgres_connection():
     return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=5432,
-        database="iot_db",
-        user="iot_user",
-        password="iot_password"
+        host=os.getenv("POSTGRES_HOST", "postgres-iot"),
+        port=int(os.getenv("POSTGRES_PORT", 5432)),
+        database=os.getenv("POSTGRES_DB", "iot_db"),
+        user=os.getenv("POSTGRES_USER", "iot_user"),
+        password=os.getenv("POSTGRES_PASSWORD", "iot_password")
     )
 
 
