@@ -3,6 +3,9 @@ import json
 import math
 from datetime import datetime
 
+# Allowed parcel/gateway IDs
+ALLOWED_GATEWAYS = {"P1", "P2", "P3"}
+
 
 def validate_message(body):
 
@@ -23,8 +26,15 @@ def validate_message(body):
             raise ValueError(f"Missing field: {field}")
 
     # 3. Check gateway_id
-    if not isinstance(message["gateway_id"], str) or not message["gateway_id"].strip():
+    gateway_id = message["gateway_id"]
+
+    if not isinstance(gateway_id, str):
         raise ValueError("Invalid gateway_id")
+
+    if gateway_id not in ALLOWED_GATEWAYS:
+        raise ValueError(
+            "Invalid gateway_id. Allowed IDs: P1, P2, P3"
+        )
 
     # 4. Check timestamp
     if not isinstance(message["timestamp"], str):

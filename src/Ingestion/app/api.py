@@ -8,7 +8,10 @@ import os
 
 app = FastAPI(title="IoT Monitoring API")
 
-# Autoriser le dashboard à accéder à l'API
+# Allowed parcel IDs
+ALLOWED_GATEWAYS = {"P1", "P2", "P3"}
+
+# Dashboard access
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -16,14 +19,14 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-# Connexion Redis
+# Redis connection
 redis_client = redis.Redis(
     host=os.getenv("REDIS_HOST", "redis-iot"),
     port=int(os.getenv("REDIS_PORT", 6379)),
     decode_responses=True
 )
 
-# Connexion PostgreSQL
+# PostgreSQL connection
 def get_postgres_connection():
     return psycopg2.connect(
         host=os.getenv("POSTGRES_HOST", "postgres-iot"),
@@ -34,9 +37,21 @@ def get_postgres_connection():
     )
 
 
-# 1. Dernière mesure depuis Redis
+# Validate gateway ID
+def validate_gateway_id(gateway_id: str):
+
+    if gateway_id not in ALLOWED_GATEWAYS:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid gateway ID. Allowed IDs: P1, P2, P3"
+        )
+
+
+# 1. Latest measurement from Redis
 @app.get("/api/gateways/{gateway_id}/latest")
 def get_latest_measurement(gateway_id: str):
+
+    validate_gateway_id(gateway_id)
 
     key = f"latest_measurement:{gateway_id}"
     data = redis_client.get(key)
@@ -50,12 +65,14 @@ def get_latest_measurement(gateway_id: str):
     return json.loads(data)
 
 
-# 2. Historique depuis PostgreSQL
+# 2. Measurement history from PostgreSQL
 @app.get("/api/gateways/{gateway_id}/history")
 def get_measurement_history(
     gateway_id: str,
     limit: int = 100
 ):
+
+    validate_gateway_id(gateway_id)
 
     if limit < 1 or limit > 1000:
         raise HTTPException(
@@ -106,7 +123,7 @@ def get_measurement_history(
         connection.close()
 
 
-# 3. Consulter les alertes depuis PostgreSQL
+# 3. Alerts from PostgreSQL
 @app.get("/api/alerts")
 def get_alerts(limit: int = 100):
 
@@ -129,7 +146,6 @@ def get_alerts(limit: int = 100):
         """, (limit,))
 
         rows = cursor.fetchall()
-
         columns = [desc[0] for desc in cursor.description]
 
         result = [

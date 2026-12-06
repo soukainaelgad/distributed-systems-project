@@ -21,6 +21,9 @@ RABBITMQ_PORT = 5672
 
 ALERT_QUEUE = "Alert_queue"
 
+# Allowed gateway IDs
+ALLOWED_GATEWAYS = {"P1", "P2", "P3"}
+
 
 # Connect to RabbitMQ
 def connect_rabbitmq():
@@ -41,10 +44,13 @@ def process_alert(channel, method, properties, body):
 
     try:
 
-        # Convert JSON message into Python dictionary
+        # 1. Convert JSON message into Python dictionary
         alert = json.loads(body.decode("utf-8"))
 
-        # Verify required fields
+        if not isinstance(alert, dict):
+            raise ValueError("Alert must be a JSON object")
+
+        # 2. Verify required fields
         required_fields = [
             "gateway_id",
             "timestamp",
@@ -54,22 +60,30 @@ def process_alert(channel, method, properties, body):
             "message"
         ]
 
-        if not isinstance(alert, dict):
-            raise ValueError("Alert must be a JSON object")
-
         for field in required_fields:
             if field not in alert:
                 raise ValueError(f"Missing field: {field}")
 
-        # Convert timestamp into datetime
+        # 3. Verify gateway ID
+        gateway_id = alert["gateway_id"]
+
+        if not isinstance(gateway_id, str) or gateway_id not in ALLOWED_GATEWAYS:
+            raise ValueError(
+                "Invalid gateway_id. Allowed IDs: P1, P2, P3"
+            )
+
+        # 4. Verify timestamp
+        if not isinstance(alert["timestamp"], str):
+            raise ValueError("Invalid timestamp")
+
         alert["timestamp"] = datetime.fromisoformat(
-            alert["timestamp"]
+            alert["timestamp"].replace("Z", "+00:00")
         )
 
-        # Save alert in PostgreSQL
+        # 5. Save alert in PostgreSQL
         save_alert(alert)
 
-        # Confirm message after successful storage
+        # 6. Confirm message after successful storage
         channel.basic_ack(
             delivery_tag=method.delivery_tag
         )
@@ -77,10 +91,15 @@ def process_alert(channel, method, properties, body):
         logging.info(
             "Alert saved: %s from gateway %s",
             alert["alert_type"],
-            alert["gateway_id"]
+            gateway_id
         )
 
-    except (json.JSONDecodeError, UnicodeDecodeError, ValueError, KeyError) as error:
+    except (
+        json.JSONDecodeError,
+        UnicodeDecodeError,
+        ValueError,
+        KeyError
+    ) as error:
 
         logging.error("Invalid alert message: %s", error)
 
@@ -118,7 +137,8 @@ def main():
     # Listen to alert queue
     channel.basic_consume(
         queue=ALERT_QUEUE,
-        on_message_callback=process_alert
+        on_message_callback=process_alert,
+        auto_ack=False
     )
 
     logging.info("Alert Consumer started.")
@@ -131,7 +151,6 @@ def main():
     except KeyboardInterrupt:
 
         logging.info("Stopping Alert Consumer...")
-
         channel.stop_consuming()
 
     finally:

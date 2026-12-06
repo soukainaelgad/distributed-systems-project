@@ -16,6 +16,9 @@ RABBITMQ_PASSWORD = "guest"
 
 QUEUE_NAME = "sensor_data"
 
+# Allowed parcel IDs
+ALLOWED_GATEWAYS = ["P1", "P2", "P3"]
+
 
 # Process received message
 def process_message(channel, method, properties, body):
@@ -27,25 +30,32 @@ def process_message(channel, method, properties, body):
         # 1. Validate message
         message = validate_message(body)
 
+        gateway_id = message["gateway_id"]
+
+        # 2. Check gateway ID
+        if gateway_id not in ALLOWED_GATEWAYS:
+            raise ValueError(
+                f"Invalid gateway ID: {gateway_id}. "
+                f"Allowed IDs: {ALLOWED_GATEWAYS}"
+            )
+
         print("Message validated successfully!")
-        print("Gateway ID:", message["gateway_id"])
+        print("Gateway ID:", gateway_id)
         print("Timestamp:", message["timestamp"])
         print("Sensors:", message["sensors"])
 
-        # 2. Store measurement in MongoDB
+        # 3. Store measurement in MongoDB
         mongo_id = save_measurement(message)
 
         print("Measurement saved in MongoDB successfully!")
         print("MongoDB ID:", mongo_id)
 
-        # 3. Store measurement in PostgreSQL
+        # 4. Store measurement in PostgreSQL
         save_measurement_postgres(message, mongo_id)
 
         print("Measurement saved in PostgreSQL successfully!")
 
-        # 4. Store latest measurement in Redis
-        gateway_id = message["gateway_id"]
-
+        # 5. Store latest measurement in Redis
         redis_client.set(
             f"latest_measurement:{gateway_id}",
             json.dumps(message, default=str)
@@ -53,7 +63,7 @@ def process_message(channel, method, properties, body):
 
         print("Measurement saved in Redis successfully!")
 
-        # 5. ACK after successful storage
+        # 6. ACK after successful storage
         channel.basic_ack(
             delivery_tag=method.delivery_tag
         )
@@ -64,7 +74,6 @@ def process_message(channel, method, properties, body):
 
         print("Validation error:", e)
 
-        # Reject invalid message
         channel.basic_nack(
             delivery_tag=method.delivery_tag,
             requeue=False
@@ -76,7 +85,6 @@ def process_message(channel, method, properties, body):
 
         print("Processing or database error:", e)
 
-        # Return message to queue
         channel.basic_nack(
             delivery_tag=method.delivery_tag,
             requeue=True
@@ -103,7 +111,6 @@ def start_consumer():
 
     channel = connection.channel()
 
-    # Process one message at a time
     channel.basic_qos(prefetch_count=1)
 
     print("Connected to RabbitMQ")
