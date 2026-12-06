@@ -1,3 +1,4 @@
+
 import os
 import psycopg2
 
@@ -6,11 +7,11 @@ import psycopg2
 def get_postgres_connection():
 
     connection = psycopg2.connect(
-       host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=5432,
-        database="iot_db",
-        user="iot_user",
-        password="iot_password"
+        host=os.getenv("POSTGRES_HOST", "localhost"),
+        port=int(os.getenv("POSTGRES_PORT", "5432")),
+        database=os.getenv("POSTGRES_DB", "iot_db"),
+        user=os.getenv("POSTGRES_USER", "iot_user"),
+        password=os.getenv("POSTGRES_PASSWORD", "iot_password")
     )
 
     return connection
@@ -58,7 +59,9 @@ def save_measurement_postgres(message, mongo_id=None):
     except Exception as e:
 
         connection.rollback()
+
         print("PostgreSQL insertion error:", e)
+
         raise
 
     finally:
