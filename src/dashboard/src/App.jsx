@@ -4,9 +4,9 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend, Responsi
 const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const GRAFANA = import.meta.env.VITE_GRAFANA_URL || "http://localhost:3001";
 const PARCELLES = [
-  { id: "A", nom: "Parcelle A" },
-  { id: "B", nom: "Parcelle B" },
-  { id: "C", nom: "Parcelle C" },
+  { id: "P1", nom: "Parcelle P1" },
+  { id: "P2", nom: "Parcelle P2" },
+  { id: "P3", nom: "Parcelle P3" },
 ];
 const TEMP_MAX = 35;
 const SOL_MIN = 30;
@@ -31,7 +31,7 @@ const mockHistory = () => Array.from({ length: 20 }, (_, i) => ({
   t: `${i}`, sol: rnd(20, 70), temperature: rnd(15, 38), air: rnd(30, 80),
 }));
 const mockAlertes = () => [{
-  id: 1, gateway_id: "B", alert_type: "HIGH_TEMPERATURE", value: 41.2,
+  id: 1, gateway_id: "P2", alert_type: "HIGH_TEMPERATURE", value: 41.2,
   threshold: 35, message: "High temperature detected", created_at: new Date().toISOString(),
 }];
 
@@ -52,7 +52,7 @@ export default function App() {
   const [history, setHistory] = useState([]);
   const [alertes, setAlertes] = useState([]);
   const [total, setTotal] = useState(0);
-  const [sel, setSel] = useState("A");
+  const [sel, setSel] = useState("P1");
   const [live, setLive] = useState(false);
   const [tab, setTab] = useState("overview");
 
@@ -88,7 +88,7 @@ export default function App() {
       {items.map(a => (
         <div key={a.id} className={`alert-row ${a.alert_type === "LOW_SOIL_HUMIDITY" ? "humid" : ""}`}>
           <span>
-            <b>Parcelle {a.gateway_id}</b> – {a.alert_type === "HIGH_TEMPERATURE" ? "Température élevée" : "Humidité du sol faible"} :{" "}
+            <b>Parcelle {a.parcel_id || a.gateway_id}</b> – {a.alert_type === "HIGH_TEMPERATURE" ? "Température élevée" : "Humidité du sol faible"} :{" "}
             {a.value} {a.alert_type === "HIGH_TEMPERATURE" ? "°C" : "%"} (seuil {a.threshold})
           </span>
           <small>{heure(a.created_at)}</small>
